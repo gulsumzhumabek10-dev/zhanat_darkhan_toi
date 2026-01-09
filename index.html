@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zhanat_darkhan.toi</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;color:#fff;text-align:center;background:#000}
+.section{min-height:100vh;background-size:cover;background-position:center;position:relative;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.overlay{background:rgba(0,0,0,.55);position:absolute;inset:0}
+.content{position:relative;max-width:800px}
+h1{font-size:36px;margin-bottom:10px}
+h2{font-size:24px;margin-bottom:20px}
+.timer{font-size:22px;margin:20px 0;letter-spacing:2px}
+.text{font-size:18px;line-height:1.6;margin:20px 0}
+.btn{display:inline-block;margin-top:20px;padding:12px 25px;border:1px solid #d4af37;color:#d4af37;text-decoration:none;border-radius:30px;font-size:16px}
+.btn:hover{background:#d4af37;color:#000}
+.footer{font-size:18px;margin-top:25px}
+@media(max-width:600px){h1{font-size:28px}h2{font-size:20px}.text{font-size:16px}}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<section class="section" style="background-image:url('photo1.jpg')">
+  <div class="overlay"></div>
+  <div class="content">
+    <h1>Жанат – 50 жас мерейтой</h1>
+    <h2>Дархан – Тілашар</h2>
+    <div class="timer" id="timer"></div>
+  </div>
+</section>
+
+<section class="section" style="background-image:url('photo2.jpg')">
+  <div class="overlay"></div>
+  <div class="content">
+    <div class="text">
+      Құрметті ағайын-туыс, ардақты қонақтар!<br><br>
+      Сіздерді Жанаттың 50 жас мерейтойына және
+      Дарханның тілашар тойына арналған
+      салтанатты ақ дастарханымыздың
+      қадірлі қонағы болуға шын жүректен шақырамыз.<br><br>
+      📅 24 наурыз 2026 жыл<br>
+      ⏰ 15:00<br>
+      📍 Інжу мейрамханасы, «Інжу» тойханасы
+    </div>
+
+    <a class="btn" href="https://2giskz.app/kokshetau/geo/70000001033859157" target="_blank">
+      Картадан ашу
+    </a>
+
+    <div class="footer">
+      Ізгі ниетпен,<br>
+      Той иелері: <b>Жанат – Қарақат</b>
+    </div>
+  </div>
+</section>
+
+<script>
+const eventDate=new Date("2026-03-24T15:00:00").getTime();
+setInterval(()=>{
+ const now=new Date().getTime();
+ const diff=eventDate-now;
+ if(diff<0){document.getElementById("timer").innerHTML="Той басталды 🎉";return;}
+ const d=Math.floor(diff/(1000*60*60*24));
+ const h=Math.floor((diff/(1000*60*60))%24);
+ const m=Math.floor((diff/(1000*60))%60);
+ const s=Math.floor((diff/1000)%60);
+ document.getElementById("timer").innerHTML=d+" күн "+h+" сағ "+m+" мин "+s+" сек";
+},1000);
+</script>
+</body>
+</html>
